@@ -1,5 +1,5 @@
 # My PC Projects - Selected app installer
-# Installs only the apps requested in the PC setup list using WinGet.
+# Installs the selected apps using WinGet after one confirmation.
 # Razer THX Spatial Audio is not included because a verified WinGet package ID is unavailable.
 
 $ErrorActionPreference = "Continue"
@@ -23,18 +23,21 @@ $apps = @(
     @{ Name = "WinRAR"; Id = "RARLab.WinRAR" }
 )
 
+Write-Host "The following apps will be installed:" -ForegroundColor Yellow
+$apps | ForEach-Object { Write-Host " - $($_.Name)" }
+
+$confirmation = Read-Host "Continue with all 7 installations? (Y/N)"
+if ($confirmation -notmatch '^(y|yes)$') {
+    Write-Host "Installation cancelled."
+    Read-Host "Press Enter to close"
+    exit 0
+}
+
 $installed = 0
-$skipped = 0
 $failed = 0
 
 foreach ($app in $apps) {
     Write-Host ""
-    $answer = Read-Host "Install $($app.Name)? (Y/N)"
-    if ($answer -notmatch '^(y|yes)$') {
-        $skipped++
-        continue
-    }
-
     Write-Host "Installing $($app.Name)..." -ForegroundColor Cyan
     winget install --exact --id $app.Id --source winget --accept-source-agreements --accept-package-agreements
     if ($LASTEXITCODE -eq 0) {
@@ -47,6 +50,6 @@ foreach ($app in $apps) {
 }
 
 Write-Host ""
-Write-Host "Finished. Installed: $installed | Skipped: $skipped | Needs attention: $failed" -ForegroundColor Cyan
-Write-Host "Razer THX Spatial Audio is not included in this WinGet list; install it from Razer's official support/software page if your audio device supports it."
+Write-Host "Finished. Installed: $installed | Needs attention: $failed" -ForegroundColor Cyan
+Write-Host "Razer THX Spatial Audio is not included; install it from Razer's official support/software page if your audio device supports it."
 Read-Host "Press Enter to close"
