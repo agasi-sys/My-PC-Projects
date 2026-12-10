@@ -70,7 +70,9 @@ const groups = [
 ["AMD B550 chipset driver","Install the chipset package for the B550 platform from AMD.","https://www.amd.com/en/support/download/drivers.html"],
 ["NVIDIA GeForce driver","Install the current Game Ready driver for the GeForce RTX 3060 Ti.","https://www.nvidia.com/Download/index.aspx"],
 ["7-Zip","File archive utility for ZIP, 7z and other formats.","https://www.7-zip.org/"],
+["WinRAR","Archive manager for RAR and other compressed files.","https://www.win-rar.com/"],
 ["Google Chrome","Optional secondary browser; Microsoft Edge is already included with Windows.","https://www.google.com/chrome/"],
+["Brave Browser","Privacy-focused Chromium browser.","https://brave.com/download/"],
 ["VLC Media Player","Local video and audio playback.","https://www.videolan.org/vlc/"]
 ]},
 {title:"2. Motherboard & hardware monitoring",subtitle:"For the Gigabyte B550 AORUS Pro. Confirm the exact board revision before downloading board drivers or BIOS.",items:[
@@ -86,18 +88,19 @@ const groups = [
 ["Epic Games Launcher","Epic library and game launcher.","https://store.epicgames.com/download"],
 ["Riot Client","For VALORANT and other Riot games.","https://www.riotgames.com/"],
 ["Xbox app","PC Game Pass and Xbox PC games, if subscribed.","https://www.xbox.com/apps/xbox-app-for-pc"],
-["Discord","Gaming voice chat and community.","https://discord.com/download"]
+["Discord","Gaming voice chat and community.","https://discord.com/download"],
+["Razer THX Spatial Audio","Install from Razer support/software if supported by your headset or audio device.","https://www.razer.com/thx-spatial-audio"]
 ]},
 {title:"4. Streaming & content creation",subtitle:"Your OBS and capture-card workflow.",items:[
 ["OBS Studio","Streaming and recording software.","https://obsproject.com/download"],
 ["Streamlabs Desktop","Optional alternative streaming application; install only if you still use it.","https://streamlabs.com/"],
 ["Elgato software","Install only if needed for your Stream Deck or other Elgato hardware.","https://www.elgato.com/downloads"],
 ["Kreo device software","Check the official Kreo support/download page for your capture card if a driver or utility is required.","https://kreo-tech.com/"],
-["Audacity","Optional audio recording and editing.","https://www.audacityteam.org/download/"]
+["Audacity","Optional audio recording and editing.","https://www.audacityteam.org/download/"],
+["OpenRGB","Control compatible RGB devices from one application.","https://openrgb.org/"]
 ]},
 {title:"5. Peripherals & optional tools",subtitle:"Install only the utilities for devices you currently use.",items:[
 ["ATK mouse software","Mouse configuration and firmware utility, if required for your ATK mouse/dongle.","https://www.atk.store/"],
-["Razer Synapse","Only if you need configuration for supported Razer devices.","https://www.razer.com/synapse-4"],
 ["Microsoft PowerToys","Useful Windows productivity tools.","https://learn.microsoft.com/windows/powertoys/"],
 ["ShareX","Screenshots and screen capture utility.","https://getsharex.com/"],
 ["Tailscale","Install if you use your PC to connect to your home devices remotely.","https://tailscale.com/download/windows"]
@@ -124,7 +127,7 @@ function render(){
    box.addEventListener("change",()=>{state[id]=box.checked;localStorage.setItem(KEY,JSON.stringify(state));render()});
    const details=document.createElement("div");details.className="details";
    const title=document.createElement("div");title.className="name";title.textContent=name;
-   if(["Streamlabs Desktop","MSI Afterburner","Razer Synapse"].includes(name)){const tag=document.createElement("span");tag.className="tag";tag.textContent="OPTIONAL";title.append(tag)}
+   if(["Streamlabs Desktop","MSI Afterburner"].includes(name)){const tag=document.createElement("span");tag.className="tag";tag.textContent="OPTIONAL";title.append(tag)}
    const description=document.createElement("div");description.className="desc";description.textContent=desc;
    const links=document.createElement("div");links.className="links";const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official download / support ↗";links.append(a);
    details.append(title,description,links);card.append(box,details);grid.append(card);
