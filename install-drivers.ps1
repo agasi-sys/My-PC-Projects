@@ -1,11 +1,32 @@
 # My PC Projects - Windows 11 driver setup helper
+# Opens official driver pages specifically in Brave Browser.
 # For Ryzen 5 5600X, Gigabyte B550 AORUS PRO and ASUS GeForce RTX 3060 Ti.
-# Opens official driver pages; does not flash BIOS or install drivers automatically.
+# Does not flash BIOS or install drivers automatically.
 
 $ErrorActionPreference = "Continue"
 
 Write-Host ""
-Write-Host "Windows 11 - PC Driver Setup" -ForegroundColor Cyan
+Write-Host "Windows 11 - PC Driver Setup (Brave Browser)" -ForegroundColor Cyan
+
+# Find Brave in common installation locations.
+$braveCandidates = @(
+    "$env:ProgramFiles\BraveSoftware\Brave-Browser\Application\brave.exe",
+    "$env:ProgramFiles(x86)\BraveSoftware\Brave-Browser\Application\brave.exe",
+    "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\Application\brave.exe"
+)
+$brave = $braveCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+
+if (-not $brave) {
+    $cmd = Get-Command brave.exe -ErrorAction SilentlyContinue
+    if ($cmd) { $brave = $cmd.Source }
+}
+
+if (-not $brave) {
+    Write-Host "Brave Browser was not found. Install Brave first or edit the path in this script." -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "Using Brave: $brave" -ForegroundColor Green
 
 try {
     $os = Get-CimInstance Win32_OperatingSystem
@@ -22,36 +43,19 @@ try {
     Write-Host "Hardware detection incomplete: $($_.Exception.Message)" -ForegroundColor Yellow
 }
 
-# Open web URLs directly through Windows' registered default-browser handler.
-$webPages = @(
-    @{ Name = "AMD B550 chipset driver"; Url = "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html" },
-    @{ Name = "NVIDIA GeForce RTX 3060 Ti driver"; Url = "https://www.nvidia.com/Download/index.aspx" },
-    @{ Name = "Gigabyte B550 AORUS PRO support"; Url = "https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-rev-10/support" }
+$urls = @(
+    "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html",
+    "https://www.nvidia.com/Download/index.aspx",
+    "https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-rev-10/support"
 )
 
-foreach ($page in $webPages) {
-    Write-Host "Launching $($page.Name)..." -ForegroundColor Yellow
-    try {
-        Start-Process -FilePath $page.Url -ErrorAction Stop
-        Write-Host "Launch requested: $($page.Url)" -ForegroundColor Green
-    } catch {
-        Write-Host "Could not launch $($page.Name): $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host "Open this link manually: $($page.Url)" -ForegroundColor Yellow
-    }
-    Start-Sleep -Seconds 2
-}
+Write-Host ""
+Write-Host "Opening AMD, NVIDIA and Gigabyte driver pages in Brave..." -ForegroundColor Yellow
+Start-Process -FilePath $brave -ArgumentList $urls
 
 Write-Host "Opening Windows Update..."
-try {
-    Start-Process -FilePath "ms-settings:windowsupdate" -ErrorAction Stop
-} catch {
-    Write-Host "Open Windows Settings > Windows Update manually." -ForegroundColor Yellow
-}
+Start-Process -FilePath "ms-settings:windowsupdate"
 
 Write-Host ""
-Write-Host "Install order:"
-Write-Host "1. AMD B550 chipset driver, then restart."
-Write-Host "2. NVIDIA Game Ready driver for RTX 3060 Ti."
-Write-Host "3. Gigabyte LAN/audio drivers only if needed; confirm the exact motherboard revision first."
-Write-Host "4. Check Windows Update for applicable updates."
-Write-Host "BIOS updates are not automated. Confirm exact motherboard model and revision before any BIOS download."
+Write-Host "Install order: AMD chipset, restart, NVIDIA graphics, then only needed Gigabyte LAN/audio drivers."
+Write-Host "Confirm the exact motherboard revision before selecting Gigabyte downloads. BIOS updates are not automated."
