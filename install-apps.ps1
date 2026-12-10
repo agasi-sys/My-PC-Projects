@@ -19,7 +19,9 @@ if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
 
 $apps = @(
     @{ Name = "7-Zip"; Id = "7zip.7zip" },
+    @{ Name = "WinRAR"; Id = "RARLab.WinRAR" },
     @{ Name = "Google Chrome"; Id = "Google.Chrome" },
+    @{ Name = "Brave Browser"; Id = "Brave.Brave" },
     @{ Name = "VLC Media Player"; Id = "VideoLAN.VLC" },
     @{ Name = "HWiNFO"; Id = "REALiX.HWiNFO" },
     @{ Name = "CPU-Z"; Id = "CPUID.CPU-Z" },
@@ -27,6 +29,7 @@ $apps = @(
     @{ Name = "Epic Games Launcher"; Id = "EpicGames.EpicGamesLauncher" },
     @{ Name = "Discord"; Id = "Discord.Discord" },
     @{ Name = "OBS Studio"; Id = "OBSProject.OBSStudio" },
+    @{ Name = "OpenRGB"; Id = "CalcProgrammer1.OpenRGB" },
     @{ Name = "Audacity"; Id = "Audacity.Audacity" },
     @{ Name = "Microsoft PowerToys"; Id = "Microsoft.PowerToys" },
     @{ Name = "ShareX"; Id = "ShareX.ShareX" },
@@ -58,5 +61,6 @@ foreach ($app in $apps) {
 
 Write-Host ""
 Write-Host "Finished. Installed: $installed | Skipped: $skipped | Needs attention: $failed" -ForegroundColor Cyan
+Write-Host "Razer THX: install or configure it through the official Razer support/software page if your headset supports it."
 Write-Host "Restart Windows if an installer requests it."
 Read-Host "Press Enter to close"
