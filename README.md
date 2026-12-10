@@ -2,6 +2,11 @@
 
 Personal documentation for my desktop PC, secondary system, laptop, gaming setup, peripherals, performance measurements, and PC-related projects.
 
+## Cliferd GG OBS stream assets
+
+- [Open the Cliferd GG OBS assets page](./obs-assets/) — Starting Soon, Be Right Back and Stream Ending previews, plus OBS setup instructions.
+- BRB layout uses a subtly blurred background and a separate sharp live-gameplay window. Configure the two Game Capture layers in OBS as described on the page.
+
 ## Main desktop PC
 
 ### Hardware
