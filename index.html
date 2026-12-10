@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>PC Rebuild Checklist</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0f16;--panel:#151a25;--panel2:#1b2230;--line:#2a3445;--text:#f2f5fb;--muted:#a5b0c2;--accent:#8b9cff;--green:#66d6a3;--orange:#ffbf69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#202b49 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:34px 20px 70px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.04em}.intro{color:var(--muted);max-width:700px;margin:0}
+.pill{border:1px solid var(--line);background:#161d2b;padding:9px 13px;border-radius:999px;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.stat,.section,.toolbar{background:linear-gradient(145deg,#171e2b,#121722);border:1px solid var(--line);border-radius:16px}
+.stat{padding:16px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+.progress{height:8px;background:#293244;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#7d8dff,#66d6a3);transition:width .2s}
+.toolbar{padding:13px;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input[type=search]{flex:1;min-width:210px;background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);font:inherit}
+button,.filter{background:#222c3e;border:1px solid #35435b;color:var(--text);padding:10px 13px;border-radius:10px;cursor:pointer;font:inherit}
+button:hover,.filter:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.group{margin:22px 0}.group h2{font-size:18px;margin:0 0 10px}.group p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0}
+.item.done{border-color:#326b5a;background:#14231f}.item input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--green);flex:0 0 auto}
+.details{min-width:0;flex:1}.name{font-weight:700}.desc{color:var(--muted);font-size:13px;margin:3px 0 7px}.links{display:flex;gap:12px;flex-wrap:wrap}.links a{color:#aebaff;font-size:12px;text-decoration:none}.links a:hover{text-decoration:underline}
+.tag{font-size:10px;color:var(--orange);border:1px solid #66502e;border-radius:99px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.note{border-left:3px solid var(--orange);padding:10px 13px;background:#211d18;color:#e8d5b7;border-radius:0 9px 9px 0;font-size:13px;margin:16px 0}
+footer{color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.wrap{padding:24px 14px 50px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div><div class="eyebrow">My-PC-Projects / Windows reinstall</div><h1>PC rebuild checklist</h1><p class="intro">A practical install list for setting up your Ryzen 5 5600X and RTX 3060 Ti PC after a fresh Windows installation. Tick each item as you install it; progress is saved in this browser.</p></div>
+  <div class="pill">Windows setup · Personal checklist</div>
+</header>
+<section class="stats" aria-label="Installation progress">
+  <div class="stat"><strong id="doneCount">0</strong><span>Completed</span></div>
+  <div class="stat"><strong id="totalCount">0</strong><span>Total items</span></div>
+  <div class="stat"><strong id="percent">0%</strong><span>Overall progress<div class="progress"><div class="bar" id="bar"></div></div></span></div>
+</section>
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Search apps and drivers…" aria-label="Search checklist">
+  <button id="showAll" type="button">Show all</button><button id="showPending" type="button">Pending only</button><button id="reset" type="button">Reset progress</button>
+</div>
+<div class="note"><strong>Driver order:</strong> Install Windows updates first, then AMD B550 chipset drivers, NVIDIA graphics driver, and motherboard-specific LAN/audio/Wi-Fi drivers if Windows has not installed them. Use the exact motherboard revision and Windows version on the manufacturer's support page.</div>
+<div id="checklist"></div>
+<footer>Checklist progress is stored locally in this browser using local storage. Download links open the vendors' official websites. This page does not silently install software.</footer>
+</main>
+<script>
+const groups = [
+{title:"1. Windows & essential utilities",subtitle:"Start here after Windows is installed.",items:[
+["Windows Update","Install all important updates and restart until no further updates are offered.","https://support.microsoft.com/windows/update-windows"],
+["AMD B550 chipset driver","Install the chipset package for the B550 platform from AMD.","https://www.amd.com/en/support/download/drivers.html"],
+["NVIDIA GeForce driver","Install the current Game Ready driver for the GeForce RTX 3060 Ti.","https://www.nvidia.com/Download/index.aspx"],
+["7-Zip","File archive utility for ZIP, 7z and other formats.","https://www.7-zip.org/"],
+["Google Chrome","Optional secondary browser; Microsoft Edge is already included with Windows.","https://www.google.com/chrome/"],
+["VLC Media Player","Local video and audio playback.","https://www.videolan.org/vlc/"]
+]},
+{title:"2. Motherboard & hardware monitoring",subtitle:"For the Gigabyte B550 AORUS Pro. Confirm the exact board revision before downloading board drivers or BIOS.",items:[
+["Gigabyte motherboard drivers","Check LAN, audio and other drivers for the exact B550 AORUS Pro revision.","https://www.gigabyte.com/Support"],
+["HWiNFO64","Hardware sensors, temperatures, voltages and power monitoring.","https://www.hwinfo.com/download/"],
+["GPU-Z","GPU identification, sensors and graphics-card information.","https://www.techpowerup.com/gpuz/"],
+["CPU-Z","CPU, motherboard and memory information.","https://www.cpuid.com/softwares/cpu-z.html"],
+["MSI Afterburner","GPU monitoring and tuning. Optional; avoid applying tuning profiles until stability is checked.","https://www.msi.com/Landing/afterburner/graphics-cards"],
+["CrystalDiskInfo","SSD/HDD health and SMART status.","https://crystalmark.info/en/software/crystaldiskinfo/"]
+]},
+{title:"3. Gaming platforms",subtitle:"Install the launchers for the games you actually play.",items:[
+["Steam","Main PC game library and launcher.","https://store.steampowered.com/about/"],
+["Epic Games Launcher","Epic library and game launcher.","https://store.epicgames.com/download"],
+["Riot Client","For VALORANT and other Riot games.","https://www.riotgames.com/"],
+["Xbox app","PC Game Pass and Xbox PC games, if subscribed.","https://www.xbox.com/apps/xbox-app-for-pc"],
+["Discord","Gaming voice chat and community.","https://discord.com/download"]
+]},
+{title:"4. Streaming & content creation",subtitle:"Your OBS and capture-card workflow.",items:[
+["OBS Studio","Streaming and recording software.","https://obsproject.com/download"],
+["Streamlabs Desktop","Optional alternative streaming application; install only if you still use it.","https://streamlabs.com/"],
+["Elgato software","Install only if needed for your Stream Deck or other Elgato hardware.","https://www.elgato.com/downloads"],
+["Kreo device software","Check the official Kreo support/download page for your capture card if a driver or utility is required.","https://kreo-tech.com/"],
+["Audacity","Optional audio recording and editing.","https://www.audacityteam.org/download/"]
+]},
+{title:"5. Peripherals & optional tools",subtitle:"Install only the utilities for devices you currently use.",items:[
+["ATK mouse software","Mouse configuration and firmware utility, if required for your ATK mouse/dongle.","https://www.atk.store/"],
+["Razer Synapse","Only if you need configuration for supported Razer devices.","https://www.razer.com/synapse-4"],
+["Microsoft PowerToys","Useful Windows productivity tools.","https://learn.microsoft.com/windows/powertoys/"],
+["ShareX","Screenshots and screen capture utility.","https://getsharex.com/"],
+["Tailscale","Install if you use your PC to connect to your home devices remotely.","https://tailscale.com/download/windows"]
+]}
+];
+const KEY="myPcSetupChecklist_v1";let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+let mode="all";
+const root=document.getElementById("checklist"),search=document.getElementById("search");
+const idFor=(name)=>name.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+function render(){
+ root.innerHTML="";
+ const q=search.value.trim().toLowerCase();let total=0,done=0;
+ groups.forEach((group,gi)=>{
+  const visible=group.items.filter(item=>(item[0]+" "+item[1]).toLowerCase().includes(q)&&(mode==="all"||!state[idFor(item[0])]));
+  if(!visible.length)return;
+  const section=document.createElement("section");section.className="group";
+  const h=document.createElement("h2");h.textContent=group.title;section.append(h);
+  const p=document.createElement("p");p.textContent=group.subtitle;section.append(p);
+  const grid=document.createElement("div");grid.className="grid";
+  visible.forEach(item=>{
+   const [name,desc,url]=item,id=idFor(name),checked=!!state[id];total++;
+   const card=document.createElement("label");card.className="item"+(checked?" done":"");
+   const box=document.createElement("input");box.type="checkbox";box.checked=checked;box.setAttribute("aria-label","Mark "+name+" as installed");
+   box.addEventListener("change",()=>{state[id]=box.checked;localStorage.setItem(KEY,JSON.stringify(state));render()});
+   const details=document.createElement("div");details.className="details";
+   const title=document.createElement("div");title.className="name";title.textContent=name;
+   if(["Streamlabs Desktop","MSI Afterburner","Razer Synapse"].includes(name)){const tag=document.createElement("span");tag.className="tag";tag.textContent="OPTIONAL";title.append(tag)}
+   const description=document.createElement("div");description.className="desc";description.textContent=desc;
+   const links=document.createElement("div");links.className="links";const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Official download / support ↗";links.append(a);
+   details.append(title,description,links);card.append(box,details);grid.append(card);
+  });
+  section.append(grid);root.append(section);
+ });
+ groups.forEach(g=>g.items.forEach(i=>{if(state[idFor(i[0])])done++}));
+ const all=groups.reduce((n,g)=>n+g.items.length,0),pct=Math.round(done/all*100);
+ document.getElementById("doneCount").textContent=done;
+ document.getElementById("totalCount").textContent=all;
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("bar").style.width=pct+"%";
+}
+search.addEventListener("input",render);
+document.getElementById("showAll").addEventListener("click",()=>{mode="all";render()});
+document.getElementById("showPending").addEventListener("click",()=>{mode="pending";render()});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Clear all completed items?")){state={};localStorage.removeItem(KEY);render()}});
+render();
+</script>
+</body>
+</html>
