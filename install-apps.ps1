@@ -12,7 +12,8 @@ $apps = @(
     "Brave.Brave",
     "OBSProject.OBSStudio",
     "CalcProgrammer1.OpenRGB",
-    "RARLab.WinRAR"
+    "RARLab.WinRAR",
+    "Guru3D.RTSS"
 )
 
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
