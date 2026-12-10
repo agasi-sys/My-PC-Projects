@@ -47,8 +47,21 @@ footer{color:var(--muted);font-size:12px;margin-top:30px}
   <button id="showAll" type="button">Show all</button><button id="showPending" type="button">Pending only</button><button id="reset" type="button">Reset progress</button>
 </div>
 <div class="note"><strong>Driver order:</strong> Install Windows updates first, then AMD B550 chipset drivers, NVIDIA graphics driver, and motherboard-specific LAN/audio/Wi-Fi drivers if Windows has not installed them. Use the exact motherboard revision and Windows version on the manufacturer's support page.</div>
+<section class="section" style="padding:18px;margin:18px 0">
+<h2 style="margin:0 0 6px">Quick app installation</h2>
+<p style="color:var(--muted);margin:0 0 12px">Download the PowerShell installer to install selected apps through Windows Package Manager (winget). It asks before installing each app, so you stay in control.</p>
+<p style="margin:0 0 14px"><a href="https://raw.githubusercontent.com/agasi-sys/My-PC-Projects/main/install-apps.ps1" style="color:#aebaff">Download install-apps.ps1 ↗</a></p>
+<ol style="color:var(--muted);padding-left:20px">
+<li>Download the script and save it to your PC.</li>
+<li>Right-click Start and open <strong>Terminal</strong> or <strong>PowerShell</strong>.</li>
+<li>Run <code>Set-ExecutionPolicy -Scope Process Bypass</code> and confirm with <code>Y</code> if prompted.</li>
+<li>Run the script from its download folder: <code>./install-apps.ps1</code></li>
+<li>Answer Y or N for each app. Review any installer prompts.</li>
+</ol>
+<div class="note" style="margin-bottom:0"><strong>Important:</strong> The script installs applications only. It does not install BIOS, chipset, GPU or motherboard drivers. Get those manually from AMD, NVIDIA and Gigabyte using the exact hardware model/revision. Only run scripts you have reviewed and trust.</div>
+</section>
 <div id="checklist"></div>
-<footer>Checklist progress is stored locally in this browser using local storage. Download links open the vendors' official websites. This page does not silently install software.</footer>
+<footer>Checklist progress is stored locally in this browser. The PowerShell installer uses winget and asks before each app install; the browser itself cannot install desktop software directly.</footer>
 </main>
 <script>
 const groups = [
