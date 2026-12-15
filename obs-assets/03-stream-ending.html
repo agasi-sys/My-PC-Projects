@@ -2,58 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stream Ended | Cliferd GG</title>
+<title>GG — Broadcast Closed | Cliferd GG</title>
 <style>
-:root{--gold:#e7bd69;--cream:#fff5df;--muted:#b8ad98}
+:root{--g:#e6bd70;--p:#fff4dd;--m:#b9ad96}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#080909;color:var(--cream)}
-.screen{width:100%;height:100%;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#403019 0,#1d170e 27%,#0b0b0a 68%,#070808 100%)}
-.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 0 18%,#e7bd6910 35%,transparent 52%),linear-gradient(245deg,transparent 0 45%,#e7bd690b 62%,transparent 76%);animation:lights 12s ease-in-out infinite alternate}
-@keyframes lights{to{transform:translateX(2%) scale(1.04);opacity:.65}}
-.ring{position:absolute;width:min(76vw,1000px);aspect-ratio:1;border:1px solid #e7bd6918;border-radius:50%;box-shadow:0 0 0 45px #e7bd6908,0 0 0 90px #e7bd6905;animation:rotate 70s linear infinite}
-.ring:before,.ring:after{content:"";position:absolute;border:1px solid #e7bd6917;border-radius:50%;inset:9%}
-.ring:after{inset:19%;border-style:dashed;animation:rotate 55s linear infinite reverse}
-@keyframes rotate{to{transform:rotate(360deg)}}
-.sparks{position:absolute;inset:0;pointer-events:none}
-.sparks i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f5d58e;box-shadow:0 0 12px #f5d58e;opacity:.4;animation:drift 8s ease-in-out infinite}
-.sparks i:nth-child(1){left:12%;top:24%}.sparks i:nth-child(2){left:24%;top:78%;animation-delay:-2s}.sparks i:nth-child(3){left:76%;top:20%;animation-delay:-4s}.sparks i:nth-child(4){left:88%;top:68%;animation-delay:-1s}.sparks i:nth-child(5){left:62%;top:86%;animation-delay:-5s}.sparks i:nth-child(6){left:43%;top:12%;animation-delay:-3s}
-@keyframes drift{50%{transform:translate(15px,-22px);opacity:1}}
-.content{position:relative;z-index:2;width:min(1000px,88vw);text-align:center;padding:40px 28px}
-.status{display:inline-flex;align-items:center;gap:10px;border:1px solid #e7bd6955;border-radius:99px;padding:9px 17px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.28em;background:#09090977}
-.status i{width:7px;height:7px;border-radius:50%;background:#d9aa59;box-shadow:0 0 12px #d9aa59}
-h1{margin:30px 0 8px;font-size:clamp(62px,10vw,138px);line-height:.9;letter-spacing:-.055em;font-weight:1000;text-shadow:0 0 55px #e7bd6925}
-h1 span{display:block;color:var(--gold)}
-.gg{font-size:clamp(18px,2vw,25px);font-weight:850;letter-spacing:.18em;color:#fff1d1;margin-top:22px}
-.message{color:#c9bda6;font-size:clamp(14px,1.4vw,18px);margin:12px auto 0;letter-spacing:.04em}
-.cta-wrap{width:min(540px,90%);margin:42px auto 0;padding:22px;border:1px solid #e7bd6970;border-radius:16px;background:linear-gradient(145deg,#211b12df,#0c0d0cf2);box-shadow:0 22px 70px #0009,0 0 45px #d6a94b16}
-.cta-label{color:var(--gold);font-size:10px;letter-spacing:.28em;font-weight:900;margin-bottom:14px}
-.cta{display:flex;align-items:center;justify-content:center;gap:13px;padding:18px 15px;border-radius:9px;background:linear-gradient(110deg,#ffe7ad,#d4a34b 55%,#f4d795);color:#171108;font-size:clamp(16px,1.7vw,22px);font-weight:1000;letter-spacing:.045em;box-shadow:0 7px 28px #d6a94b30;animation:pulse 2.8s ease-in-out infinite}
-@keyframes pulse{50%{transform:translateY(-2px);box-shadow:0 10px 38px #d6a94b65}}
-.bell{display:inline-block;transform-origin:top center;animation:bell 2s ease-in-out infinite}
-@keyframes bell{0%,75%,100%{transform:rotate(0)}80%{transform:rotate(14deg)}84%{transform:rotate(-12deg)}88%{transform:rotate(7deg)}92%{transform:rotate(-4deg)}}
-.cta-note{margin-top:13px;color:#c4b69b;font-size:12px;letter-spacing:.04em}
-.footer{margin-top:34px;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.25em}
-.discord{margin-top:12px;color:#a99e89;font-size:12px;letter-spacing:.06em}.discord b{color:#e4c27d}
-@media(max-width:600px){.content{padding:24px 16px}h1{font-size:clamp(48px,12vw,76px);margin-top:24px}.cta-wrap{margin-top:28px;padding:16px}.footer{margin-top:24px}}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#080909;color:var(--p)}
+.stage{width:100%;height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#74502255,transparent 50%),linear-gradient(120deg,#080909 0%,#15120d 48%,#080909 100%);display:grid;place-items:center}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 110px,#e6bd7008 112px,transparent 114px 220px);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)}
+.beam{position:absolute;top:-45%;left:50%;width:48vw;height:110vh;transform:translateX(-50%);background:linear-gradient(180deg,#e6bd7020,transparent 72%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(18px);animation:beam 7s ease-in-out infinite alternate}
+@keyframes beam{to{opacity:.45;transform:translateX(-50%) scaleX(1.35)}}
+.orbit{position:absolute;width:min(86vw,1300px);height:min(86vw,1300px);border:1px solid #e6bd7017;border-radius:50%;box-shadow:0 0 0 40px #e6bd7008,0 0 0 90px #e6bd7005;animation:spin 90s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:8%;border:1px dashed #e6bd701c;border-radius:50%}.orbit:after{inset:20%;border-style:solid}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grain{position:absolute;inset:0;opacity:.22;background-image:radial-gradient(#fff 0.55px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(transparent,#000,transparent);pointer-events:none}
+.layout{position:relative;z-index:2;width:min(1500px,88vw);display:grid;grid-template-columns:1fr 430px;gap:clamp(40px,7vw,120px);align-items:center}
+.maincopy{position:relative}
+.topline{display:flex;align-items:center;gap:12px;color:var(--g);font-size:11px;letter-spacing:.34em;font-weight:900}
+.topline:before{content:"";width:38px;height:1px;background:var(--g)}
+h1{font-size:clamp(82px,12vw,174px);line-height:.78;letter-spacing:-.075em;margin:38px 0 25px;font-weight:1000;text-shadow:0 0 65px #e6bd7024}
+h1 span{display:block;color:var(--g);padding-left:.55em}
+.ggline{display:flex;align-items:center;gap:16px;color:#f5e5c4;font-size:clamp(17px,2vw,25px);font-weight:850;letter-spacing:.17em}
+.ggline:before{content:"";width:48px;height:2px;background:var(--g)}
+.thanks{max-width:570px;margin-top:22px;color:#c7bca7;font-size:clamp(15px,1.4vw,19px);line-height:1.6}
+.thanks b{color:var(--p);font-weight:650}
+.brand{margin-top:58px;color:#8e826d;font-size:11px;letter-spacing:.24em;font-weight:850}.brand strong{color:var(--g)}
+.card{position:relative;padding:32px 28px 26px;border:1px solid #e6bd706e;background:linear-gradient(150deg,#241e13f2,#0b0c0cf5 72%);box-shadow:0 30px 90px #000b,0 0 65px #d6a94b14;border-radius:4px}
+.card:before,.card:after{content:"";position:absolute;width:22px;height:22px;border-color:var(--g);border-style:solid;opacity:.8}.card:before{top:9px;left:9px;border-width:1px 0 0 1px}.card:after{right:9px;bottom:9px;border-width:0 1px 1px 0}
+.cardhead{display:flex;justify-content:space-between;align-items:center;color:var(--g);font-size:10px;letter-spacing:.22em;font-weight:900}
+.offline{display:flex;align-items:center;gap:7px;color:#a99d87}.offline i{width:6px;height:6px;border-radius:50%;background:#b98749;box-shadow:0 0 9px #d5a04c}
+.stamp{margin:34px 0 26px;text-align:center;padding:25px 0;border-top:1px solid #e6bd7044;border-bottom:1px solid #e6bd7044}
+.stamp small{display:block;color:#a99d87;font-size:10px;letter-spacing:.3em;font-weight:850}
+.stamp strong{display:block;color:var(--g);font-size:clamp(36px,4vw,53px);letter-spacing:.02em;margin:10px 0 3px}
+.stamp em{font-style:normal;color:#e4d6bb;font-size:13px;letter-spacing:.13em}
+.cta{display:flex;justify-content:center;align-items:center;gap:12px;padding:18px 12px;background:linear-gradient(105deg,#f8e3b2,#d3a34f 55%,#f0d18f);color:#171108;font-size:clamp(14px,1.3vw,18px);font-weight:1000;letter-spacing:.055em;box-shadow:0 8px 30px #d6a94b35;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 8px 42px #d6a94b75;filter:brightness(1.07)}}
+.bell{display:inline-block;transform-origin:top center;animation:ring 2s ease-in-out infinite}
+@keyframes ring{0%,75%,100%{transform:rotate(0)}80%{transform:rotate(14deg)}84%{transform:rotate(-12deg)}88%{transform:rotate(7deg)}92%{transform:rotate(-4deg)}}
+.note{text-align:center;color:#c0b49c;font-size:12px;margin-top:14px;line-height:1.5}.note b{color:#f0d49a}
+.cardfoot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e6bd702b;margin-top:24px;padding-top:16px;color:#968a74;font-size:10px;letter-spacing:.11em}.cardfoot b{color:var(--g)}
+.bottom{position:absolute;z-index:3;bottom:24px;left:6vw;right:6vw;display:flex;justify-content:space-between;color:#8f826c;font-size:10px;letter-spacing:.2em;font-weight:800}.bottom b{color:var(--g)}
+@media(max-width:850px){.layout{grid-template-columns:1fr;width:88vw;gap:24px}.maincopy{text-align:center}.topline,.ggline{justify-content:center}h1{font-size:clamp(58px,12vw,100px);margin:24px 0 16px}h1 span{padding:0}.thanks{margin:14px auto 0}.brand{margin-top:22px}.card{width:min(460px,100%);margin:auto;padding:22px}.stamp{margin:20px 0}.bottom{display:none}}
 </style>
 </head>
 <body>
-<main class="screen">
-<div class="ring"></div>
-<div class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<section class="content">
-<div class="status"><i></i> BROADCAST OFFLINE</div>
-<h1>THAT'S A <span>WRAP!</span></h1>
-<div class="gg">GG, EVERYONE!</div>
-<div class="message">Thanks for hanging out and making tonight a good one. ❤️</div>
-<div class="cta-wrap">
-<div class="cta-label">DON'T MISS THE NEXT ROUND</div>
-<div class="cta">SUBSCRIBE FOR THE NEXT STREAM <span class="bell">🔔</span></div>
-<div class="cta-note">The next stream could be the best one yet. Just saying. 😉</div>
-</div>
-<div class="footer">@CLIFERDGG &nbsp; • &nbsp; #GGWITHCLIFERD</div>
-<div class="discord">KEEP THE SQUAD TOGETHER · <b>discord.gg/UY9hpcUSQ</b></div>
+<main class="stage">
+<div class="beam"></div><div class="orbit"></div><div class="grain"></div>
+<div class="layout">
+<section class="maincopy">
+<div class="topline">CLIFERD GG · BROADCAST TRANSMISSION</div>
+<h1>THAT'S<br><span>A WRAP.</span></h1>
+<div class="ggline">GG, EVERYONE!</div>
+<div class="thanks">Thanks for hanging out and making tonight a good one. <b>You were part of the fun. ❤️</b></div>
+<div class="brand">STREAM SESSION CLOSED &nbsp; / &nbsp; <strong>#GGWITHCLIFERD</strong></div>
 </section>
+<aside class="card">
+<div class="cardhead"><span>POST-GAME SCREEN</span><span class="offline"><i></i>OFFLINE</span></div>
+<div class="stamp">
+<small>THE NEXT SESSION IS WAITING</small>
+<strong>DON'T MISS IT.</strong>
+<em>Same squad. More chaos.</em>
+</div>
+<div class="cta">SUBSCRIBE FOR THE NEXT STREAM <span class="bell">🔔</span></div>
+<div class="note">One click now. <b>Good times next stream.</b> 😉</div>
+<div class="cardfoot"><span>@CLIFERDGG</span><b>GG / OUT</b></div>
+</aside>
+</div>
+<div class="bottom"><span>THANKS FOR BEING HERE</span><span>KEEP THE SQUAD TOGETHER · <b>discord.gg/UY9hpcUSQ</b></span></div>
 </main>
 </body>
 </html>
