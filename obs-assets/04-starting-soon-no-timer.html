@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Starting Soon — Cliferd GG</title><style>
+:root{--bg:#090909;--fg:#f7f1e5;--muted:#b6aa92;--gold:#d6b56d;--gold2:#f1d99a;--line:#d6b56d30}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Inter,Segoe UI,Arial,sans-serif}
+.scene{position:relative;width:100vw;height:100vh;min-height:480px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#332918 0%,#17130d 34%,#090909 76%)}
+.scene:before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 20deg,transparent 0 38%,#d6b56d12 43%,transparent 49% 70%,#f1d99a0d 77%,transparent 82%);animation:spin 48s linear infinite}
+.scene:after{content:"";position:absolute;inset:28px;border:1px solid #d6b56d26;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes sweep{0%{transform:translateX(-130%)}100%{transform:translateX(230%)}}@keyframes breathe{0%,100%{opacity:.22;transform:scale(.98)}50%{opacity:.8;transform:scale(1.03)}}@keyframes blink{50%{opacity:.35}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#d6b56d14 1px,transparent 1px),linear-gradient(90deg,#d6b56d14 1px,transparent 1px);background-size:72px 72px;opacity:.16;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.rings{position:absolute;left:50%;top:50%;width:min(68vw,850px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #d6b56d30;border-radius:50%;box-shadow:0 0 100px #d6b56d10,inset 0 0 100px #d6b56d0a;animation:breathe 7s ease-in-out infinite}
+.rings:before,.rings:after{content:"";position:absolute;border:1px solid #d6b56d20;border-radius:50%;inset:9%}
+.rings:after{inset:20%}
+.content{position:absolute;z-index:2;left:0;right:0;top:47%;transform:translateY(-50%);text-align:center;padding:0 7%;display:flex;flex-direction:column;align-items:center}
+.kicker{display:flex;align-items:center;gap:13px;color:var(--gold2);font-size:clamp(10px,.9vw,14px);font-weight:700;letter-spacing:.32em;text-transform:uppercase}
+.kicker:before,.kicker:after{content:"";width:34px;height:1px;background:#d6b56d80}
+.kicker i{width:6px;height:6px;background:var(--gold2);border-radius:50%;box-shadow:0 0 12px var(--gold);animation:blink 1.6s infinite}
+h1{margin:30px 0 18px;font-size:clamp(58px,10vw,150px);line-height:.86;letter-spacing:-.085em;font-weight:900;text-transform:uppercase;color:var(--gold2);text-shadow:0 0 35px #d6b56d1b}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1px #d6b56dbb;font-weight:300}
+.desc{max-width:640px;margin:0;color:var(--muted);font-size:clamp(14px,1.2vw,19px);line-height:1.7;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:13px;margin-top:45px;font-size:clamp(12px,1vw,16px);font-weight:800;letter-spacing:.24em;color:#f4e6c6}
+.mark{width:27px;height:27px;border:1px solid #d6b56d;display:grid;place-items:center;transform:rotate(45deg)}
+.mark:after{content:"";width:7px;height:7px;background:var(--gold2);box-shadow:0 0 10px var(--gold)}
+.brand small{font-size:.78em;color:#a99a7d;font-weight:500;letter-spacing:.1em}
+.status{display:flex;align-items:center;gap:11px;margin-top:32px;color:#e1c98f;font-size:10px;letter-spacing:.23em;text-transform:uppercase}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:blink 1.8s infinite}
+.track{position:relative;width:min(340px,55vw);height:1px;background:#d6b56d35;margin-top:25px;overflow:hidden}
+.track:after{content:"";position:absolute;top:0;left:0;width:28%;height:1px;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:sweep 4s ease-in-out infinite}
+.footer{position:absolute;z-index:2;left:7%;right:7%;bottom:6%;display:flex;justify-content:space-between;color:#95876c;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.footer b{color:#d6b56d;font-weight:600}
+.corner{position:absolute;z-index:2;width:34px;height:34px;border-color:#d6b56d70;border-style:solid}
+.tl{top:48px;left:48px;border-width:1px 0 0 1px}.tr{top:48px;right:48px;border-width:1px 1px 0 0}.bl{bottom:48px;left:48px;border-width:0 0 1px 1px}.br{bottom:48px;right:48px;border-width:0 1px 1px 0}
+</style></head>
+<body><main class="scene"><div class="grid"></div><div class="rings"></div>
+<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+<section class="content"><div class="kicker"><i></i>STREAM STATUS / 001</div><h1>STARTING<span>SOON</span></h1><p class="desc">The setup is ready. Get comfortable — we’re preparing to go live.</p><div class="status"><i></i>WE ARE GETTING READY TO GO LIVE</div>
+<div class="track"></div>
+<div class="brand"><span class="mark"></span> CLIFERD GG <small>@cliferdgg</small></div></section>
+<div class="footer"><span><b>CLIFERD GG</b> &nbsp; / &nbsp; PREPARING STREAM</span><span>LIVE BROADCAST &nbsp; • &nbsp; 16:9</span></div></main></body></html>
