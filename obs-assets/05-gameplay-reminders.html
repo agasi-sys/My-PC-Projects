@@ -54,8 +54,8 @@ function show(){
  void el.offsetWidth;el.classList.add("show");
 }
 function start(){show();cycle=setInterval(show,360000)}
-if(new URLSearchParams(location.search).has("preview")){show()}
-else{setTimeout(()=>{show();cycle=setInterval(show,360000)},30000)}
+show();
+cycle=setInterval(show,360000);
 </script>
 </body>
 </html>
