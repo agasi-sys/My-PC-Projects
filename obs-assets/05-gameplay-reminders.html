@@ -5,57 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cliferd GG — Gameplay Reminders</title>
 <style>
-:root{--gold:#e6bd70;--cream:#fff3d9}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-body{font-family:Inter,Segoe UI,Arial,sans-serif}
-#reminder{position:absolute;left:3%;bottom:5%;width:min(350px,38vw);padding:9px 13px;display:flex;align-items:center;gap:11px;color:var(--cream);background:rgba(12,12,11,.82);border:1px solid rgba(230,189,112,.48);border-radius:7px;box-shadow:0 6px 22px #0006;backdrop-filter:blur(8px);opacity:0;transform:translateY(12px) scale(.98);pointer-events:none}
-#reminder.show{animation:enter .45s ease-out forwards,exit .4s ease-in 4.2s forwards}
-.icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #e6bd7070;border-radius:50%;background:#e6bd7014;color:var(--gold);font-size:19px}
-.icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.copy{min-width:0}
-.eyebrow{font-size:7px;font-weight:850;letter-spacing:.2em;color:var(--gold);margin-bottom:3px}
-.headline{font-size:clamp(13px,1.15vw,16px);line-height:1.1;font-weight:850;letter-spacing:.015em;color:#fff3d9}
-.sub{font-size:10px;color:#c9bda7;margin-top:3px;letter-spacing:.02em}
-.tag{display:none}
-#reminder:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(1);transform-origin:left}
-#reminder.show:after{animation:timer 4.75s linear forwards}
-#reminder.like .icon{animation:pop .65s ease-out .25s both}
-#reminder.subscribe .icon{animation:pop .65s ease-out .25s both}
-#reminder.subscribe .icon svg{animation:bell .9s ease-in-out .8s 2}
-@keyframes enter{to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes exit{to{opacity:0;transform:translateY(8px) scale(.98)}}
-@keyframes pop{0%{transform:scale(.45) rotate(-16deg)}65%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1)}}
-@keyframes bell{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}
-@keyframes timer{to{transform:scaleX(0)}}
-@media(max-width:800px){#reminder{width:min(330px,70vw);left:2%;bottom:4%;padding:8px 11px}.icon{width:30px;height:30px;flex-basis:30px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}body{font-family:Arial,Helvetica,sans-serif}
+#wrap{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none}
+#wrap.show{animation:appear .45s ease-out forwards,disappear .4s ease-in 5s forwards}
+.btn{height:54px;padding:0 22px;display:flex;align-items:center;gap:11px;border-radius:9px;color:white;font-weight:900;font-size:20px;letter-spacing:.02em;box-shadow:0 5px 18px #0007;white-space:nowrap}
+.btn svg{width:29px;height:29px;fill:currentColor}
+.like{background:linear-gradient(180deg,#2688ff,#0754c9);border:1px solid #72b4ff}
+.subscribe{background:linear-gradient(180deg,#ff3333,#c90000);border:1px solid #ff8b8b}
+.bell{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#d40000;margin-left:1px}
+.bell svg{width:25px;height:25px;fill:currentColor}
+#wrap.show .like{animation:pop .5s ease-out .1s both,bluePulse 2.5s ease-in-out 1s infinite}
+#wrap.show .subscribe{animation:pop .5s ease-out .25s both,redPulse 2.5s ease-in-out 1.2s infinite}
+#wrap.show .bell svg{animation:ring .9s ease-in-out .8s 2}
+@keyframes appear{to{opacity:1;transform:translate(-50%,0)}}@keyframes disappear{to{opacity:0;transform:translate(-50%,12px)}}
+@keyframes pop{0%{scale:.75}70%{scale:1.08}100%{scale:1}}
+@keyframes bluePulse{50%{box-shadow:0 0 22px #1682ff99,0 5px 18px #0007}}@keyframes redPulse{50%{box-shadow:0 0 22px #ff171799,0 5px 18px #0007}}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
+@media(max-width:600px){.btn{height:42px;padding:0 13px;font-size:15px;gap:7px}.btn svg{width:22px;height:22px}.bell{width:36px;height:36px}.bell svg{width:20px;height:20px}#wrap{gap:7px}}
 </style>
 </head>
 <body>
-<div id="reminder" aria-live="polite">
-  <div class="icon" id="icon"></div>
-  <div class="copy">
-    <div class="eyebrow">CLIFERD GG · QUICK REMINDER</div>
-    <div class="headline" id="headline"></div>
-    <div class="sub" id="sub"></div>
-  </div>
-  <div class="tag">#GGWITHCLIFERD</div>
+<div id="wrap" aria-live="polite">
+<div class="btn like"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg><span>LIKE</span></div>
+<div class="btn subscribe"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>SUBSCRIBE</span><span class="bell"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></span></div>
 </div>
-<script>
-const items=[
- {kind:"like",headline:"ENJOYING THE GAME?",sub:"Tap LIKE and show some love.",icon:'<svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg>'},
- {kind:"subscribe",headline:"JOIN THE CLIFERD GG SQUAD",sub:"Hit SUBSCRIBE so you don't miss the next stream.",icon:'<svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>'}
-];
-const el=document.getElementById("reminder"),headline=document.getElementById("headline"),sub=document.getElementById("sub"),icon=document.getElementById("icon");
-let index=0,cycle;
-function show(){
- const item=items[index%items.length];index++;
- el.className=item.kind;headline.textContent=item.headline;sub.textContent=item.sub;icon.innerHTML=item.icon;
- void el.offsetWidth;el.classList.add("show");
-}
-function start(){show();cycle=setInterval(show,360000)}
-show();
-cycle=setInterval(show,360000);
-</script>
+<script>const wrap=document.getElementById("wrap");function show(){wrap.classList.remove("show");void wrap.offsetWidth;wrap.classList.add("show")}show();setInterval(show,360000);</script>
 </body>
 </html>
