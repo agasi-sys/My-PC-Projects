@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cliferd GG — Gameplay Reminders</title>
+<style>
+:root{--gold:#e6bd70;--cream:#fff3d9}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{font-family:Inter,Segoe UI,Arial,sans-serif}
+#reminder{position:absolute;left:4.2%;bottom:7.5%;width:min(570px,48vw);padding:15px 22px 16px 18px;display:flex;align-items:center;gap:16px;color:var(--cream);background:linear-gradient(105deg,rgba(12,12,11,.96),rgba(25,20,12,.91));border:1px solid rgba(230,189,112,.78);border-left:4px solid var(--gold);box-shadow:0 12px 38px #0008,0 0 26px #e6bd7025;opacity:0;transform:translateX(-55px) scale(.96);pointer-events:none}
+#reminder.show{animation:enter .65s cubic-bezier(.2,.85,.25,1) forwards,exit .55s ease-in 5.2s forwards}
+.icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #e6bd7080;border-radius:50%;background:radial-gradient(circle,#e6bd7030,transparent 70%);color:var(--gold);font-size:28px}
+.icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.copy{min-width:0}
+.eyebrow{font-size:9px;font-weight:900;letter-spacing:.28em;color:var(--gold);margin-bottom:5px}
+.headline{font-size:clamp(19px,2vw,27px);line-height:1.05;font-weight:1000;letter-spacing:.015em;color:#fff3d9;text-shadow:0 0 20px #e6bd7020}
+.sub{font-size:12px;color:#c9bda7;margin-top:6px;letter-spacing:.04em}
+.tag{margin-left:auto;align-self:flex-end;white-space:nowrap;font-size:9px;letter-spacing:.15em;color:#d9b66e;font-weight:900}
+#reminder:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(1);transform-origin:left}
+#reminder.show:after{animation:timer 5.75s linear forwards}
+#reminder.like .icon{animation:pop .65s ease-out .25s both}
+#reminder.subscribe .icon{animation:pop .65s ease-out .25s both}
+#reminder.subscribe .icon svg{animation:bell .9s ease-in-out .8s 2}
+@keyframes enter{to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes exit{to{opacity:0;transform:translateX(-35px) scale(.97)}}
+@keyframes pop{0%{transform:scale(.45) rotate(-16deg)}65%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1)}}
+@keyframes bell{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}
+@keyframes timer{to{transform:scaleX(0)}}
+@media(max-width:800px){#reminder{width:min(520px,75vw);left:3%;bottom:6%;padding:12px 15px}.tag{display:none}.icon{width:46px;height:46px;flex-basis:46px}}
+</style>
+</head>
+<body>
+<div id="reminder" aria-live="polite">
+  <div class="icon" id="icon"></div>
+  <div class="copy">
+    <div class="eyebrow">CLIFERD GG · QUICK REMINDER</div>
+    <div class="headline" id="headline"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="tag">#GGWITHCLIFERD</div>
+</div>
+<script>
+const items=[
+ {kind:"like",headline:"ENJOYING THE GAME?",sub:"Tap LIKE and show some love.",icon:'<svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg>'},
+ {kind:"subscribe",headline:"JOIN THE CLIFERD GG SQUAD",sub:"Hit SUBSCRIBE so you don't miss the next stream.",icon:'<svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>'}
+];
+const el=document.getElementById("reminder"),headline=document.getElementById("headline"),sub=document.getElementById("sub"),icon=document.getElementById("icon");
+let index=0,cycle;
+function show(){
+ const item=items[index%items.length];index++;
+ el.className=item.kind;headline.textContent=item.headline;sub.textContent=item.sub;icon.innerHTML=item.icon;
+ void el.offsetWidth;el.classList.add("show");
+}
+function start(){show();cycle=setInterval(show,360000)}
+if(new URLSearchParams(location.search).has("preview")){show()}
+else{setTimeout(()=>{show();cycle=setInterval(show,360000)},30000)}
+</script>
+</body>
+</html>
