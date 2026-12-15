@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join the GG Squad | Cliferd GG</title>
+<title>GG Reward Unlocked | Cliferd GG</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{background:#080808;color:#f7f1e5;font-family:Inter,Segoe UI,Arial,sans-serif}
@@ -29,7 +29,15 @@ h1 span{color:#d6b56d}
 @keyframes pop{0%,100%{opacity:.65;transform:translateY(4px)}15%,80%{opacity:1;transform:translateY(0)}}
 .discord{margin-top:30px;color:#c4b79d;font-size:14px;letter-spacing:.08em}.discord strong{color:#d6b56d}
 .tag{margin-top:24px;color:#d6b56d;letter-spacing:.35em;font-size:12px;font-weight:800}
-.thanks{font-size:clamp(17px,2.1vw,25px);font-weight:800;color:#fff4d8;margin:18px 0 8px}
+.thanks{font-size:clamp(17px,2.1vw,25px);font-weight:800;color:#fff4d8;margin:12px 0 8px}
+.reward{width:min(560px,90%);margin:18px auto 12px;padding:18px 24px 16px;border:1px solid #d6b56d;border-radius:16px;background:linear-gradient(145deg,#282013ee,#0d0c09f5);box-shadow:0 0 45px #d6b56d28,inset 0 0 25px #d6b56d12;position:relative;overflow:hidden}
+.reward:before{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(110deg,transparent 40%,#fff3c522 50%,transparent 60%);animation:shine 4s linear infinite}
+@keyframes shine{to{transform:translateX(70%)}}
+.reward-label{position:relative;color:#d6b56d;font-size:11px;letter-spacing:.3em;font-weight:900}
+.reward-icon{position:relative;font-size:42px;line-height:1.3;filter:drop-shadow(0 0 15px #d6b56d88)}
+.reward-name{position:relative;color:#ffe3a5;font-size:clamp(23px,3vw,34px);font-weight:1000;letter-spacing:.08em;margin:3px 0}
+.reward-desc{position:relative;color:#d1c4a8;font-size:13px;letter-spacing:.06em}
+.xp{position:relative;display:inline-block;margin-top:10px;padding:6px 16px;border-radius:99px;background:#d6b56d1c;border:1px solid #d6b56d77;color:#ffe3a5;font-weight:900;letter-spacing:.1em}
 .thanks em{font-style:normal;color:#d6b56d}
 .subscribe{display:flex;align-items:center;justify-content:center;gap:16px;width:min(590px,90%);margin:24px auto 0;padding:22px 28px;border:2px solid #ffe2a0;border-radius:12px;background:linear-gradient(110deg,#ffe6a8,#c18b31 55%,#f2d18a);color:#171108;font-size:clamp(20px,3vw,34px);font-weight:1000;letter-spacing:.1em;box-shadow:0 0 35px #d6b56d55;animation:subscribePulse 1.7s ease-in-out infinite;text-shadow:0 1px #fff8}
 .bell{display:inline-block;transform-origin:top center;animation:ring 1.4s ease-in-out infinite}
@@ -45,11 +53,18 @@ h1 span{color:#d6b56d}
 <div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section class="content">
 <div class="kicker">ONE LAST THING BEFORE YOU GO…</div>
-<h1>JOIN THE <span>GG SQUAD</span></h1>
+<h1>REWARD <span>UNLOCKED</span></h1>
 <div class="sub">No serious stuff. Just games, laughs & good vibes.</div>
-<div class="thanks">YOU MADE IT TO THE END. <em>THAT MEANS A LOT ❤️</em></div>
-<div class="subscribe">▶ &nbsp; SUBSCRIBE NOW <span class="bell">🔔</span></div>
-<div class="smallnote">One tap supports the channel and means you won't miss the next stream.</div>
+<div class="thanks">YOU STAYED TILL THE END. <em>YOU EARNED THIS.</em></div>
+<div class="reward">
+  <div class="reward-label">CLIFERD GG • SECRET ACHIEVEMENT</div>
+  <div class="reward-icon">🏆</div>
+  <div class="reward-name">LOYAL LEGEND</div>
+  <div class="reward-desc">Official member of the end-game crew</div>
+  <div class="xp">＋100 GG XP</div>
+</div>
+<div class="subscribe">CLAIM YOUR NEXT GG MOMENT &nbsp; ▶ <span class="bell">🔔</span></div>
+<div class="smallnote">Subscribe + turn on notifications to unlock the next stream with the squad.</div>
 <div class="sub" style="margin-top:9px;color:#f1d28c;font-weight:800">@CLIFERDGG</div>
 <div class="pills"><div class="pill">🎮 MORE GAMES</div><div class="pill">😂 MORE CHAOS</div><div class="pill">🏆 MORE GG MOMENTS</div></div>
 <div class="prompt" id="prompt">What's the funniest moment tonight?</div>
