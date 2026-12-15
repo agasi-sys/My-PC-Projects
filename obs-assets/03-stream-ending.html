@@ -2,68 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Next Round | Cliferd GG</title>
+<title>Until the Next Drop | Cliferd GG</title>
 <style>
+:root{--gold:#e7bd69;--cream:#fff4dc;--muted:#b8ad98}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#080808;color:#f7f1e5;font-family:Inter,Segoe UI,Arial,sans-serif}
-.stage{height:100%;width:100%;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#45351b 0%,#1c170f 35%,#090909 75%)}
-.stage:before,.stage:after{content:"";position:absolute;inset:-50%;pointer-events:none}
-.stage:before{background:conic-gradient(from 0deg,transparent 0 38%,#d6b56d14 44%,transparent 51% 100%);animation:spin 38s linear infinite}
-.stage:after{background:radial-gradient(circle at 50% 50%,transparent 20%,#0009 75%)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.glow{position:absolute;width:55vw;height:55vw;border-radius:50%;background:#d6a94b12;filter:blur(70px);animation:breathe 4s ease-in-out infinite alternate}
-@keyframes breathe{to{transform:scale(1.2);opacity:.5}}
-.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.confetti i{position:absolute;top:-12%;width:7px;height:15px;background:#d6b56d;opacity:.7;animation:fall linear infinite}
-.confetti i:nth-child(3n){background:#fff0c2;width:4px;height:9px}
-.confetti i:nth-child(1){left:8%;animation-duration:9s}.confetti i:nth-child(2){left:19%;animation-duration:12s;animation-delay:-5s}.confetti i:nth-child(3){left:31%;animation-duration:10s;animation-delay:-2s}.confetti i:nth-child(4){left:43%;animation-duration:13s;animation-delay:-8s}.confetti i:nth-child(5){left:56%;animation-duration:9s;animation-delay:-4s}.confetti i:nth-child(6){left:68%;animation-duration:11s;animation-delay:-6s}.confetti i:nth-child(7){left:79%;animation-duration:14s;animation-delay:-3s}.confetti i:nth-child(8){left:91%;animation-duration:10s;animation-delay:-7s}
-@keyframes fall{to{transform:translate3d(50px,120vh,0) rotate(600deg)}}
-.content{position:relative;z-index:2;width:min(1100px,90vw);text-align:center;padding:38px 24px}
-.kicker{color:#d6b56d;font-size:clamp(11px,1.1vw,14px);letter-spacing:.42em;font-weight:800}
-h1{font-size:clamp(64px,11vw,150px);line-height:.9;letter-spacing:.035em;margin:24px 0 18px;font-weight:1000;text-shadow:0 0 45px #d6b56d30}
-h1 span{color:#d6b56d}
-.sub{color:#d2c6ae;font-size:clamp(15px,1.7vw,21px);letter-spacing:.08em}
-.pills{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:36px auto 30px}
-.pill{border:1px solid #d6b56d66;background:#0b0a08b8;padding:14px 20px;border-radius:999px;color:#f3dfb2;font-weight:700;font-size:clamp(12px,1.2vw,15px);box-shadow:0 0 22px #d6b56d12}
-.prompt{margin:0 auto;max-width:700px;min-height:62px;border-top:1px solid #d6b56d55;border-bottom:1px solid #d6b56d55;display:grid;place-items:center;padding:15px;color:#fff4d8;font-size:clamp(16px,2vw,23px);font-weight:800;letter-spacing:.03em;animation:pop 5s ease-in-out infinite}
-@keyframes pop{0%,100%{opacity:.65;transform:translateY(4px)}15%,80%{opacity:1;transform:translateY(0)}}
-.discord{margin-top:30px;color:#c4b79d;font-size:14px;letter-spacing:.08em}.discord strong{color:#d6b56d}
-.tag{margin-top:24px;color:#d6b56d;letter-spacing:.35em;font-size:12px;font-weight:800}
-.thanks{font-size:clamp(17px,2.1vw,25px);font-weight:800;color:#fff4d8;margin:12px 0 8px}
-.reward{width:min(560px,90%);margin:18px auto 12px;padding:18px 24px 16px;border:1px solid #d6b56d;border-radius:16px;background:linear-gradient(145deg,#282013ee,#0d0c09f5);box-shadow:0 0 45px #d6b56d28,inset 0 0 25px #d6b56d12;position:relative;overflow:hidden}
-.reward:before{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(110deg,transparent 40%,#fff3c522 50%,transparent 60%);animation:shine 4s linear infinite}
-@keyframes shine{to{transform:translateX(70%)}}
-.reward-label{position:relative;color:#d6b56d;font-size:11px;letter-spacing:.3em;font-weight:900}
-.reward-icon{position:relative;font-size:42px;line-height:1.3;filter:drop-shadow(0 0 15px #d6b56d88)}
-.reward-name{position:relative;color:#ffe3a5;font-size:clamp(23px,3vw,34px);font-weight:1000;letter-spacing:.08em;margin:3px 0}
-.reward-desc{position:relative;color:#d1c4a8;font-size:13px;letter-spacing:.06em}
-.xp{position:relative;display:inline-block;margin-top:10px;padding:6px 16px;border-radius:99px;background:#d6b56d1c;border:1px solid #d6b56d77;color:#ffe3a5;font-weight:900;letter-spacing:.1em}
-.thanks em{font-style:normal;color:#d6b56d}
-.subscribe{display:flex;align-items:center;justify-content:center;gap:16px;width:min(590px,90%);margin:24px auto 0;padding:22px 28px;border:2px solid #ffe2a0;border-radius:12px;background:linear-gradient(110deg,#ffe6a8,#c18b31 55%,#f2d18a);color:#171108;font-size:clamp(20px,3vw,34px);font-weight:1000;letter-spacing:.1em;box-shadow:0 0 35px #d6b56d55;animation:subscribePulse 1.7s ease-in-out infinite;text-shadow:0 1px #fff8}
-.bell{display:inline-block;transform-origin:top center;animation:ring 1.4s ease-in-out infinite}
-@keyframes ring{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(18deg)}65%{transform:rotate(-16deg)}70%{transform:rotate(12deg)}75%{transform:rotate(-8deg)}80%{transform:rotate(0)}}
-@keyframes subscribePulse{50%{transform:scale(1.045);box-shadow:0 0 55px #d6b56d75}}
-.smallnote{color:#b9aa8e;font-size:12px;letter-spacing:.12em;margin-top:12px}
-@media(max-width:600px){.content{width:90vw;padding:24px 18px}h1{font-size:clamp(30px,8vw,46px)}.subscribe{font-size:14px;padding:15px 12px}}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;background:#080909;color:var(--cream)}
+.scene{height:100%;width:100%;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 22% 55%,#3a2b16 0,#17130d 30%,transparent 60%),radial-gradient(ellipse at 82% 45%,#292014 0,transparent 42%),#080909}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,#e7bd6910 50%,transparent 50.1%),linear-gradient(#e7bd6908 1px,transparent 1px),linear-gradient(90deg,#e7bd6908 1px,transparent 1px);background-size:100% 100%,64px 64px,64px 64px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.scene:after{content:"";position:absolute;width:68vw;height:68vw;border:1px solid #e7bd6914;border-radius:50%;right:-26vw;top:-30vw;box-shadow:0 0 0 55px #e7bd6908,0 0 0 110px #e7bd6906}
+.ambient{position:absolute;width:38vw;height:38vw;left:-10vw;bottom:-24vw;border-radius:50%;background:#d69c3b25;filter:blur(100px);animation:ambient 7s ease-in-out infinite alternate}
+@keyframes ambient{to{transform:scale(1.25);opacity:.55}}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f4d58f;box-shadow:0 0 12px #f4d58f;opacity:.5;animation:float 9s ease-in-out infinite}
+.dust i:nth-child(1){left:9%;top:20%}.dust i:nth-child(2){left:39%;top:13%;animation-delay:-3s}.dust i:nth-child(3){left:68%;top:18%;animation-delay:-5s}.dust i:nth-child(4){left:88%;top:73%;animation-delay:-2s}.dust i:nth-child(5){left:18%;top:82%;animation-delay:-6s}.dust i:nth-child(6){left:57%;top:88%;animation-delay:-4s}
+@keyframes float{50%{transform:translate(18px,-28px);opacity:1}}
+.layout{position:relative;z-index:2;width:min(1420px,88vw);display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:clamp(42px,7vw,120px)}
+.left{padding:20px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:12px;letter-spacing:.34em;font-weight:900}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{font-size:clamp(54px,7.3vw,112px);line-height:.91;letter-spacing:-.055em;margin:30px 0 24px;font-weight:950}
+h1 span{display:block;color:var(--gold);text-shadow:0 0 40px #e7bd6928}
+.lead{font-size:clamp(17px,1.7vw,23px);color:#ded3bd;line-height:1.5;max-width:560px}
+.lead strong{color:var(--cream)}
+.signature{margin-top:54px;color:var(--muted);font-size:12px;letter-spacing:.24em;font-weight:800}
+.signature b{color:var(--gold)}
+.panel{position:relative;padding:clamp(28px,3.4vw,52px);border:1px solid #e7bd6970;border-radius:20px;background:linear-gradient(145deg,#211b11f2,#0e0f0ef5 72%);box-shadow:0 28px 90px #000b,0 0 70px #d49d3b15;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#e7bd6910,transparent 38%);pointer-events:none}
+.panel-top{position:relative;display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.25em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#d8b36b;box-shadow:0 0 12px #d8b36b;display:inline-block;margin-right:7px}
+.ticket{position:relative;margin:34px 0 24px;padding:22px 16px;border-top:1px dashed #e7bd6966;border-bottom:1px dashed #e7bd6966;text-align:center}
+.ticket small{display:block;color:var(--muted);font-size:10px;letter-spacing:.3em;font-weight:800}
+.ticket h2{margin:10px 0 6px;color:var(--cream);font-size:clamp(27px,3vw,43px);letter-spacing:.035em}
+.ticket p{margin:0;color:var(--muted);font-size:14px}
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:13px;width:100%;padding:20px 16px;border-radius:10px;background:linear-gradient(110deg,#ffe6a8,#d5a64e 55%,#f2d18a);color:#171108;text-decoration:none;font-size:clamp(16px,1.65vw,22px);font-weight:1000;letter-spacing:.045em;box-shadow:0 8px 32px #d6a94b35;animation:ctaPulse 2.6s ease-in-out infinite}
+.cta:hover{filter:brightness(1.08)}
+@keyframes ctaPulse{50%{box-shadow:0 8px 42px #d6a94b65;transform:translateY(-2px)}}
+.bell{display:inline-block;transform-origin:top center;animation:ring 1.8s ease-in-out infinite}
+@keyframes ring{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(15deg)}78%{transform:rotate(-13deg)}82%{transform:rotate(8deg)}86%{transform:rotate(-5deg)}}
+.hint{position:relative;text-align:center;color:#b9ad96;font-size:12px;line-height:1.5;margin:15px 0 0}
+.hint strong{color:#f1d7a2}
+.community{position:relative;margin-top:28px;padding-top:19px;border-top:1px solid #e7bd692b;display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:11px;letter-spacing:.1em}
+.community b{color:var(--gold);font-weight:800}
+.corner{position:absolute;right:26px;bottom:22px;color:#78694d;font-size:10px;letter-spacing:.24em}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:24px;width:88vw}.left{text-align:center;padding:0}.eyebrow{justify-content:center}h1{font-size:clamp(42px,10vw,72px);margin:18px 0 12px}.lead{margin:auto;font-size:15px}.signature{margin-top:15px}.panel{padding:22px}.ticket{margin:20px 0 16px}.community{margin-top:18px}.corner{display:none}}
 </style>
 </head>
 <body>
-<main class="stage">
-<div class="glow"></div>
-<div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<section class="content compact">
-<div class="kicker">YOU MADE IT THIS FAR…</div>
-<h1>DON'T MISS <span>THE NEXT ONE.</span></h1>
-<div class="sub">The best moments are still to come. 😉</div>
-<div class="subscribe">SUBSCRIBE NOW — YOUR NEXT GG MOMENT AWAITS <span class="bell">🔔</span></div>
-<div class="smallnote">Be here for the next clutch, the next laugh, the next win.</div>
-<div class="tag">@CLIFERDGG &nbsp; • &nbsp; #GGWITHCLIFERD</div>
+<main class="scene">
+<div class="ambient"></div>
+<div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="layout">
+<section class="left">
+<div class="eyebrow">CLIFERD GG • END OF ROUND</div>
+<h1>THE NEXT<br><span>CLUTCH?</span></h1>
+<div class="lead">That moment you don't want to miss? <strong>It could happen next stream.</strong></div>
+<div class="signature">SAME SQUAD. NEW CHAOS. <b>#GGWITHCLIFERD</b></div>
 </section>
+<section class="panel">
+<div class="panel-top"><span>NEXT DROP ACCESS</span><span><i class="live-dot"></i>STAY IN THE LOOP</span></div>
+<div class="ticket">
+<small>YOUR NEXT SESSION STARTS HERE</small>
+<h2>DON'T JUST HEAR ABOUT IT.</h2>
+<p>Be there when it happens.</p>
+</div>
+<div class="cta">SUBSCRIBE FOR THE NEXT STREAM <span class="bell">🔔</span></div>
+<div class="hint">Tap <strong>Subscribe</strong> + the bell so you know when we're live.</div>
+<div class="community"><span>BRING YOUR GG ENERGY</span><b>discord.gg/UY9hpcUSQ</b></div>
+</section>
+</div>
+<div class="corner">@CLIFERDGG</div>
 </main>
-<script>
-const prompts=["What's the funniest moment tonight?","Who pulled off the cleanest play?","Rate tonight's chaos: 1–10 😂","Drop your most-used game excuse!","MVP of the night? Name them 👑","One word to describe that match?","Thanks for staying till the end — you're a legend! ❤️"];
-let index=0;const prompt=document.getElementById("prompt");
-setInterval(()=>{index=(index+1)%prompts.length;prompt.textContent=prompts[index]},5000);
-</script>
 </body>
 </html>
