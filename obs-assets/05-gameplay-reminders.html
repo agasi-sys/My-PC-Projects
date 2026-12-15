@@ -23,41 +23,12 @@
 @keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-13deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-5deg)}}
 @media(max-width:600px){.btn{height:42px;padding:0 13px;font-size:15px;gap:7px}.btn svg{width:22px;height:22px}.bell{width:36px;height:36px}.bell svg{width:20px;height:20px}#wrap{gap:7px}}
  
-#swinger{position:absolute;left:calc(50% - 300px);bottom:15%;width:118px;height:220px;transform-origin:50% 0;opacity:0;pointer-events:none;z-index:5}
-#wrap.show~#swinger{animation:swingIn .7s ease-out .12s forwards,swingOut .4s ease-in 5s forwards}
-.rope{position:absolute;left:56px;top:-180px;width:2px;height:190px;background:linear-gradient(#ddd,#aaa);transform:rotate(17deg);transform-origin:bottom}
-.hero{position:absolute;left:15px;top:0;width:92px;height:112px;filter:drop-shadow(0 5px 7px #0008);animation:heroBob .9s ease-in-out infinite alternate}
-.speech{position:absolute;left:57px;top:-54px;white-space:nowrap;padding:8px 12px;background:#fff;color:#111;border-radius:14px;font-size:13px;font-weight:1000;box-shadow:0 3px 12px #0007;transform:rotate(-5deg)}
-.speech:after{content:"";position:absolute;left:16px;bottom:-7px;border-width:8px 8px 0 0;border-style:solid;border-color:#fff transparent transparent transparent}
-@keyframes swingIn{0%{opacity:0;transform:rotate(-48deg) translateY(-90px)}65%{opacity:1;transform:rotate(13deg) translateY(0)}100%{opacity:1;transform:rotate(-5deg) translateY(0)}}
-@keyframes swingOut{to{opacity:0;transform:rotate(30deg) translateY(-45px)}}
-@keyframes heroBob{to{transform:translateY(4px) rotate(3deg)}}
-@media(max-width:600px){#swinger{left:calc(50% - 210px);transform:scale(.78);transform-origin:bottom center}}
 </style>
 </head>
 <body>
 <div id="wrap" aria-live="polite">
 <div class="btn like"><svg viewBox="0 0 24 24"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg><span>LIKE</span></div>
 <div class="btn subscribe"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><span>SUBSCRIBE</span><span class="bell"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></span></div>
-</div>
-<div id="swinger">
- <div class="rope"></div>
- <div class="speech">DROP A LIKE! 👍</div>
- <svg class="hero" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-  <path d="M48 5 L48 0" stroke="#ddd" stroke-width="2"/>
-  <path d="M27 28 Q18 13 31 7 Q46 -2 60 8 Q72 18 61 32" fill="#20242c" stroke="#111" stroke-width="3"/>
-  <circle cx="45" cy="31" r="22" fill="#f0bd91" stroke="#171717" stroke-width="3"/>
-  <path d="M25 27 Q24 6 47 8 Q66 8 67 28 L57 24 L48 17 L36 25Z" fill="#e83c35" stroke="#171717" stroke-width="3"/>
-  <circle cx="38" cy="32" r="3" fill="#161616"/><circle cx="53" cy="32" r="3" fill="#161616"/>
-  <path d="M39 43 Q46 48 53 42" fill="none" stroke="#8b453b" stroke-width="2" stroke-linecap="round"/>
-  <path d="M28 58 Q45 49 62 59 L70 91 L23 91Z" fill="#176bd0" stroke="#111" stroke-width="3"/>
-  <path d="M29 63 L12 76 L5 68" fill="none" stroke="#f0bd91" stroke-width="9" stroke-linecap="round"/>
-  <path d="M61 63 Q77 47 85 35" fill="none" stroke="#f0bd91" stroke-width="10" stroke-linecap="round"/>
-  <path d="M85 35 L91 25" stroke="#f0bd91" stroke-width="7" stroke-linecap="round"/>
-  <path d="M35 91 L29 111 M57 91 L67 110" stroke="#20242c" stroke-width="12" stroke-linecap="round"/>
-  <path d="M20 114 L33 114 M62 114 L76 114" stroke="#f3f3f3" stroke-width="7" stroke-linecap="round"/>
-  <path d="M27 60 L18 72 M62 60 L72 72" stroke="#f0bd91" stroke-width="8" stroke-linecap="round"/>
- </svg>
 </div>
 <script>const wrap=document.getElementById("wrap");function show(){wrap.classList.remove("show");void wrap.offsetWidth;wrap.classList.add("show")}show();setInterval(show,360000);</script>
 </body>
