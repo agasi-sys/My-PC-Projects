@@ -9,26 +9,26 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
 body{font-family:Inter,Segoe UI,Arial,sans-serif}
-#reminder{position:absolute;left:4.2%;bottom:7.5%;width:min(570px,48vw);padding:15px 22px 16px 18px;display:flex;align-items:center;gap:16px;color:var(--cream);background:linear-gradient(105deg,rgba(12,12,11,.96),rgba(25,20,12,.91));border:1px solid rgba(230,189,112,.78);border-left:4px solid var(--gold);box-shadow:0 12px 38px #0008,0 0 26px #e6bd7025;opacity:0;transform:translateX(-55px) scale(.96);pointer-events:none}
-#reminder.show{animation:enter .65s cubic-bezier(.2,.85,.25,1) forwards,exit .55s ease-in 5.2s forwards}
-.icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #e6bd7080;border-radius:50%;background:radial-gradient(circle,#e6bd7030,transparent 70%);color:var(--gold);font-size:28px}
-.icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#reminder{position:absolute;left:3%;bottom:5%;width:min(350px,38vw);padding:9px 13px;display:flex;align-items:center;gap:11px;color:var(--cream);background:rgba(12,12,11,.82);border:1px solid rgba(230,189,112,.48);border-radius:7px;box-shadow:0 6px 22px #0006;backdrop-filter:blur(8px);opacity:0;transform:translateY(12px) scale(.98);pointer-events:none}
+#reminder.show{animation:enter .45s ease-out forwards,exit .4s ease-in 4.2s forwards}
+.icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #e6bd7070;border-radius:50%;background:#e6bd7014;color:var(--gold);font-size:19px}
+.icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .copy{min-width:0}
-.eyebrow{font-size:9px;font-weight:900;letter-spacing:.28em;color:var(--gold);margin-bottom:5px}
-.headline{font-size:clamp(19px,2vw,27px);line-height:1.05;font-weight:1000;letter-spacing:.015em;color:#fff3d9;text-shadow:0 0 20px #e6bd7020}
-.sub{font-size:12px;color:#c9bda7;margin-top:6px;letter-spacing:.04em}
-.tag{margin-left:auto;align-self:flex-end;white-space:nowrap;font-size:9px;letter-spacing:.15em;color:#d9b66e;font-weight:900}
+.eyebrow{font-size:7px;font-weight:850;letter-spacing:.2em;color:var(--gold);margin-bottom:3px}
+.headline{font-size:clamp(13px,1.15vw,16px);line-height:1.1;font-weight:850;letter-spacing:.015em;color:#fff3d9}
+.sub{font-size:10px;color:#c9bda7;margin-top:3px;letter-spacing:.02em}
+.tag{display:none}
 #reminder:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(1);transform-origin:left}
-#reminder.show:after{animation:timer 5.75s linear forwards}
+#reminder.show:after{animation:timer 4.75s linear forwards}
 #reminder.like .icon{animation:pop .65s ease-out .25s both}
 #reminder.subscribe .icon{animation:pop .65s ease-out .25s both}
 #reminder.subscribe .icon svg{animation:bell .9s ease-in-out .8s 2}
-@keyframes enter{to{opacity:1;transform:translateX(0) scale(1)}}
-@keyframes exit{to{opacity:0;transform:translateX(-35px) scale(.97)}}
+@keyframes enter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes exit{to{opacity:0;transform:translateY(8px) scale(.98)}}
 @keyframes pop{0%{transform:scale(.45) rotate(-16deg)}65%{transform:scale(1.18) rotate(5deg)}100%{transform:scale(1)}}
 @keyframes bell{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}}
 @keyframes timer{to{transform:scaleX(0)}}
-@media(max-width:800px){#reminder{width:min(520px,75vw);left:3%;bottom:6%;padding:12px 15px}.tag{display:none}.icon{width:46px;height:46px;flex-basis:46px}}
+@media(max-width:800px){#reminder{width:min(330px,70vw);left:2%;bottom:4%;padding:8px 11px}.icon{width:30px;height:30px;flex-basis:30px}}
 </style>
 </head>
 <body>
