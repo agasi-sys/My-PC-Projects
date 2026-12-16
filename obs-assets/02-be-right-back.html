@@ -52,21 +52,26 @@ h1 span{display:block;color:var(--pale);text-shadow:0 0 35px #d6b56d20}
  const videos=["F--hWWWWPNk","IB7aAlEdgqM","7zqpnwOJWvg","kRDUf7dPYjs","vyf8gbMH8mc","nRsd2bAdnZs","Uqn3qkGBlZU","odZhaVAwBGs","7AydLTmBl0w","wO_GY1YD6I8","qnrzJWMOnc4","Cmtd8aFgd9o","PIGRye4H-Z8","qCav0DzaJJk","w3vso-6CFT8","T-K2Dq2T6NA","U0oAH5kXUmw","8lCV1LCu-WI","uds8w2ACfzc","ogM4qWFXHVw","cfjDyPr7zzc","gTJLtvVZWmk","J35H7CTATFA","qTl9KqUxUsM","2-n8-7bz2P4","7501g6_GDT0","qhJ2NFFz118","E5eKL4DvQBA","8oCHjYw-o1c","qEwyvHocJjo","THBS8A25KcE","l5k5eGTw-uI","PpmcGLIwagc","ZaYsSK1GlhA"];
  const picked=videos[Math.floor(Math.random()*videos.length)];
  const host=document.getElementById("randomLive");
- let player,started=false,tries=0,seekDone=false;
+ let player,started=false,tries=0;
  function startPlayer(){
    if(!window.YT||!YT.Player||player)return;
    player=new YT.Player("randomLive",{width:"100%",height:"100%",videoId:picked,playerVars:{autoplay:1,mute:1,controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},events:{
      onReady:function(e){
        const p=e.target;
-       p.mute();p.setVolume(65);p.playVideo();
+       p.mute();p.playVideo();
        const retry=function(){if(!started&&tries<20){tries++;p.mute();p.playVideo();setTimeout(retry,1000);}};
        setTimeout(retry,1000);
      },
      onStateChange:function(e){
        if(e.data===YT.PlayerState.PLAYING){
          started=true;
-         if(!seekDone){seekDone=true;const d=e.target.getDuration();if(d>20)e.target.seekTo(Math.floor(d*(.35+Math.random()*.30)),true);}
-         setTimeout(function(){e.target.unMute();e.target.setVolume(65);},1500);
+       } else if(e.data===YT.PlayerState.PAUSED&&started){
+         setTimeout(function(){
+           if(player&&player.getPlayerState()===YT.PlayerState.PAUSED){
+             player.mute();
+             player.playVideo();
+           }
+         },500);
        }
      },
      onError:function(e){console.warn("BRB YouTube player error",e.data);}
