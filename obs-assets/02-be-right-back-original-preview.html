@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Be Right Back | Cliferd GG — Original Preview</title>
+<style>
+:root{--gold:#d6b56d;--pale:#f1d99a;--cream:#f7f1e5;--muted:#a99b80}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080808;color:var(--cream);font-family:Inter,Segoe UI,Arial,sans-serif}
+.scene{position:relative;width:100vw;height:100vh;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#3b2d18 0,#17130d 34%,#080808 75%)}
+.scene:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 25deg,transparent 0 38%,#d6b56d12 44%,transparent 50% 72%,#f1d99a0a 78%,transparent 84%);animation:rotate 55s linear infinite}
+.scene:after{content:"";position:absolute;inset:28px;border:1px solid #d6b56d27;pointer-events:none}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#d6b56d0d 1px,transparent 1px),linear-gradient(90deg,#d6b56d0d 1px,transparent 1px);background-size:70px 70px;mask-image:radial-gradient(ellipse at center,#000,transparent 76%)}
+.dust{position:absolute;inset:0;opacity:.6;background-image:radial-gradient(2px 2px at 18% 28%,#f1d99a90 50%,transparent 100%),radial-gradient(1px 1px at 77% 22%,#d6b56d 50%,transparent 100%),radial-gradient(2px 2px at 83% 68%,#f1d99a80 50%,transparent 100%),radial-gradient(1px 1px at 30% 75%,#d6b56d 50%,transparent 100%);animation:dust 7s ease-in-out infinite alternate}
+@keyframes dust{to{transform:translateY(-12px);opacity:.3}}
+.layout{position:absolute;inset:7% 9%;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4%;z-index:2}
+.copy{padding-left:3%;position:relative;z-index:3}
+.eyebrow{color:var(--gold);font-size:clamp(10px,.9vw,14px);letter-spacing:.34em;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pale);box-shadow:0 0 14px var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--gold)}}
+h1{margin:27px 0 17px;font-size:clamp(56px,8.3vw,126px);line-height:.86;letter-spacing:-.075em;font-weight:900;text-transform:uppercase}
+h1 span{display:block;color:var(--pale);text-shadow:0 0 35px #d6b56d20}
+.sub{font-size:clamp(12px,1.15vw,17px);line-height:1.8;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;max-width:440px}
+.afk{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:11px 17px;border:1px solid #d6b56d65;color:var(--pale);font-size:11px;letter-spacing:.25em;font-weight:800}
+.afk i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 1.5s infinite}
+.social{margin-top:32px;color:#d9c69d;font-size:13px;letter-spacing:.22em;font-weight:700}
+.room{height:min(65vh,590px);min-height:320px;position:relative;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 25px 45px #000a)}
+.wallglow{position:absolute;inset:8% 2% 14%;background:radial-gradient(ellipse at 50% 50%,#d6b56d20,transparent 65%);filter:blur(15px)}
+.monitor{position:absolute;top:16%;left:50%;transform:translateX(-50%);width:75%;height:39%;border:8px solid #171717;border-bottom-width:13px;border-radius:9px;background:linear-gradient(135deg,#211b10,#090909 58%,#49371b);box-shadow:0 0 0 1px #d6b56d70,0 0 35px #d6b56d30}
+.monitor:before{content:"";position:absolute;inset:9%;border:1px solid #d6b56d35;background:radial-gradient(ellipse at 50% 60%,#d6b56d28,transparent 65%),linear-gradient(120deg,transparent 40%,#f1d99a10 50%,transparent 60%)}
+.monitor:after{content:"CLIFERD GG";position:absolute;left:0;right:0;top:42%;text-align:center;color:#d6b56d;font-size:clamp(10px,1.2vw,17px);letter-spacing:.32em;text-shadow:0 0 15px #d6b56d}
+.monitor-stand{position:absolute;top:55%;left:50%;width:9%;height:9%;transform:translateX(-50%);background:linear-gradient(90deg,#111,#34302a,#111);clip-path:polygon(35% 0,65% 0,75% 85%,100% 100%,0 100%,25% 85%)}
+.desk{position:absolute;bottom:16%;left:5%;width:90%;height:5%;background:linear-gradient(#6b5128,#21190e 45%,#090909);border-top:2px solid #d6b56d75;box-shadow:0 8px 20px #000}
+.desk:after{content:"";position:absolute;left:9%;right:9%;top:100%;height:70px;background:linear-gradient(90deg,#080808,#1b1710 50%,#080808);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
+.keyboard{position:absolute;bottom:23%;left:42%;width:24%;height:2%;border-radius:3px;background:repeating-linear-gradient(90deg,#d6b56d 0 2px,#17130d 2px 6px);box-shadow:0 0 12px #d6b56d50}
+.chair{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:36%;height:52%;z-index:2;animation:chairFloat 5s ease-in-out infinite}
+@keyframes chairFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+.chair-back{position:absolute;left:20%;top:0;width:60%;height:65%;border-radius:42% 42% 18% 18%;background:linear-gradient(100deg,#090909,#242019 42%,#0c0c0c 80%);border:2px solid #a98443;box-shadow:inset 0 0 25px #d6b56d15,0 0 22px #d6b56d20;clip-path:polygon(18% 0,82% 0,100% 22%,88% 100%,12% 100%,0 22%)}
+.chair-back:before{content:"";position:absolute;left:43%;top:12%;height:70%;width:14%;border-radius:50%;background:#d6b56d20;filter:blur(8px)}
+.chair-seat{position:absolute;left:15%;top:59%;width:70%;height:15%;border-radius:18px;background:linear-gradient(#342919,#111);border:2px solid #9b783f;transform:perspective(100px) rotateX(12deg)}
+.chair-post{position:absolute;left:47%;top:73%;height:17%;width:6%;background:linear-gradient(90deg,#111,#77705e,#111)}
+.chair-base{position:absolute;left:20%;top:88%;width:60%;height:5%;background:#77705e;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.wheel{position:absolute;top:91%;width:12%;height:7%;border-radius:50%;background:#090909;border:2px solid #9b783f}.w1{left:9%}.w2{right:9%}
+.floor{position:absolute;bottom:12%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#d6b56d70,transparent);box-shadow:0 0 25px #d6b56d35}
+.footer{position:absolute;z-index:3;bottom:5%;left:9%;right:9%;display:flex;justify-content:space-between;color:#887b62;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.footer b{color:var(--gold);font-weight:700}
+@media(max-width:760px){.layout{inset:8% 7%;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;text-align:center}.copy{padding:0;align-self:end}.eyebrow{justify-content:center}h1{font-size:clamp(48px,13vw,82px);margin:16px 0}.sub{margin:auto}.afk{margin-top:16px}.social{margin-top:14px}.room{height:34vh;min-height:190px;width:100%}.footer{left:7%;right:7%;font-size:8px}}
+</style></head><body><main class="scene"><div class="grid"></div><div class="dust"></div>
+<div class="layout"><section class="copy"><div class="eyebrow"><i class="dot"></i> CLIFERD GG &nbsp; / &nbsp; PLAYER STATUS</div><h1>BE RIGHT <span>BACK</span></h1><p class="sub">Player stepped away for a moment.<br>Don't go anywhere — the game isn't over.</p><div class="afk"><i></i> PLAYER AWAY &nbsp; / &nbsp; AFK</div><div class="social">@CLIFERDGG</div></section>
+<section class="room" aria-label="Empty gaming setup"><div class="wallglow"></div><div class="monitor"></div><div class="monitor-stand"></div><div class="chair"><div class="chair-back"></div><div class="chair-seat"></div><div class="chair-post"></div><div class="chair-base"></div><i class="wheel w1"></i><i class="wheel w2"></i></div><div class="desk"></div><div class="keyboard"></div><div class="floor"></div></section></div>
+<div class="footer"><span><b>CLIFERD GG</b> &nbsp; / &nbsp; #GGWITHCLIFERD</span><span>BACK IN A MOMENT</span></div></main></body></html>
